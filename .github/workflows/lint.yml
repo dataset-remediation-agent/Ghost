@@ -1,0 +1,29 @@
+name: Lint
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    container: node:18-bullseye
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ghost/core
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        shell: bash
+        run: |
+          cd ../.. && yarn install --frozen-lockfile --network-timeout 600000
+      - name: ESLint
+        shell: bash
+        run: |
+          yarn lint:code
