@@ -1,0 +1,29 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    container: node:18-bullseye
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ghost/core
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        shell: bash
+        run: |
+          cd ../.. && yarn install --frozen-lockfile --network-timeout 600000
+      - name: Run unit tests
+        shell: bash
+        run: |
+          CI=true NODE_ENV=testing yarn test:unit:base
