@@ -36,7 +36,12 @@ export default ModalComponent.extend({
     resetPasswords: task(function* () {
         try {
             yield this._resetPasswords();
-            window.location = window.location.href.split('#')[0];
+            const url = new URL(window.location.href);
+            if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+                throw new Error('Cannot navigate to a non-HTTP(S) URL');
+            }
+            url.hash = '';
+            window.location.assign(url.href);
         } catch (e) {
             this._failure(e);
         } finally {
