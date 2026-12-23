@@ -36,7 +36,10 @@ export default ModalComponent.extend({
     resetPasswords: task(function* () {
         try {
             yield this._resetPasswords();
-            window.location = window.location.href.split('#')[0];
+            const currentUrl = new URL(window.location.href);
+            currentUrl.hash = '';
+            window.history.replaceState(window.history.state, '', currentUrl.href);
+            window.location.reload();
         } catch (e) {
             this._failure(e);
         } finally {
